@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANISHI JEEVITHAM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f1e8;color:#26352b}
+header{background:#244b37;color:white;padding:25px 18px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0;color:#e5dfc9}
+main{max-width:850px;margin:28px auto;padding:0 16px}
+.card{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #0000000c}
+h2{font-size:20px;margin:0 0 16px;color:#244b37}
+label{display:block;font-weight:bold;margin:15px 0 8px}
+textarea,input,select{width:100%;padding:13px;border:1px solid #d5d9d2;border-radius:9px;font-size:15px;background:#fff}
+textarea{min-height:150px;resize:vertical}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#d18b35;color:white;font-size:17px;font-weight:bold;cursor:pointer;margin-top:18px}
+button:hover{background:#b97525}
+button:disabled{background:#aaa;cursor:not-allowed}
+.status{padding:14px;background:#f2f5ed;border-radius:9px;line-height:1.7}
+small{color:#68756b}
+footer{text-align:center;padding:25px;color:#68756b}
+#preview{max-width:180px;max-height:180px;display:none;margin-top:12px;border-radius:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>మనిషి జీవితం</h1>
+<p>కథల రూపంలో మనిషి జీవితం</p>
+</header>
+
+<main>
+<div class="card">
+<h2>🎬 మీ కార్టూన్ కథను తయారు చేయండి</h2>
+
+<label for="story">మీ తెలుగు కథను ఇక్కడ రాయండి</label>
+<textarea id="story" placeholder="ఉదా: ఒక చిన్న గ్రామంలో రామయ్య అనే రైతు ఉండేవాడు..."></textarea>
+
+<label for="character">క్యారెక్టర్ రిఫరెన్స్ ఫోటో (ఐచ్ఛికం)</label>
+<input type="file" id="character" accept="image/*">
+<img id="preview" alt="Character preview">
+
+<label for="reference">రిఫరెన్స్ వీడియో (ఐచ్ఛికం)</label>
+<input type="file" id="reference" accept="video/*">
+
+<label for="duration">వీడియో నిడివి</label>
+<select id="duration">
+<option value="3">3 నిమిషాలు</option>
+<option value="4" selected>4 నిమిషాలు</option>
+<option value="5">5 నిమిషాలు</option>
+</select>
+
+<label for="quality">వీడియో క్వాలిటీ</label>
+<select id="quality">
+<option value="1080">Full HD 1080p</option>
+</select>
+
+<button id="generate">కథ వీడియో తయారు చేయండి</button>
+</div>
+
+<div class="card">
+<h2>📽️ ప్రాజెక్ట్ స్థితి</h2>
+<div class="status" id="status">
+ప్రస్తుతం వెబ్ యాప్ ఇంటర్‌ఫేస్ సిద్ధమవుతోంది.<br>
+AI Story Engine ఇంకా కనెక్ట్ చేయలేదు.<br>
+వీడియో తయారీ ఫీచర్ తదుపరి దశల్లో కలుపుతాం.
+</div>
+</div>
+
+<div class="card">
+<h2>⬇️ మీ వీడియో</h2>
+<p>AI వీడియో జనరేషన్ పూర్తిగా కనెక్ట్ అయిన తర్వాత MP4 డౌన్‌లోడ్ ఇక్కడ కనిపిస్తుంది.</p>
+<button disabled>MP4 డౌన్‌లోడ్ — త్వరలో</button>
+</div>
+</main>
+
+<footer>MANISHI JEEVITHAM © 2026</footer>
+
+<script>
+const characterInput = document.getElementById("character");
+const preview = document.getElementById("preview");
+const statusBox = document.getElementById("status");
+
+characterInput.addEventListener("change", function(){
+  const file = this.files[0];
+  if(file){
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+  }
+});
+
+document.getElementById("generate").addEventListener("click", function(){
+  const story = document.getElementById("story").value.trim();
+
+  if(!story){
+    statusBox.textContent = "ముందుగా మీ కథను రాయండి.";
+    return;
+  }
+
+  statusBox.textContent =
+    "మీ కథ నమోదు అయింది. ఇది ప్రస్తుతం UI పరీక్ష మాత్రమే. AI Engine ఇంకా కనెక్ట్ చేయలేదు.";
+});
+</script>
+</body>
+</html>
