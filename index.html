@@ -22,11 +22,13 @@ button:hover{background:#b97525}
 button:disabled{background:#aaa;cursor:not-allowed}
 .status{padding:14px;background:#f2f5ed;border-radius:9px;line-height:1.7}
 small{color:#68756b}
+#preview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+#preview img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
 footer{text-align:center;padding:25px;color:#68756b}
-#preview{max-width:180px;max-height:180px;display:none;margin-top:12px;border-radius:10px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>మనిషి జీవితం</h1>
 <p>కథల రూపంలో మనిషి జీవితం</p>
@@ -39,9 +41,10 @@ footer{text-align:center;padding:25px;color:#68756b}
 <label for="story">మీ తెలుగు కథను ఇక్కడ రాయండి</label>
 <textarea id="story" placeholder="ఉదా: ఒక చిన్న గ్రామంలో రామయ్య అనే రైతు ఉండేవాడు..."></textarea>
 
-<label for="character">క్యారెక్టర్ రిఫరెన్స్ ఫోటో (ఐచ్ఛికం)</label>
-<input type="file" id="character" accept="image/*">
-<img id="preview" alt="Character preview">
+<label for="character">క్యారెక్టర్ రిఫరెన్స్ ఫోటోలు (గరిష్టంగా 6)</label>
+<input type="file" id="character" accept="image/*" multiple>
+<small>ఒకేసారి గరిష్టంగా 6 ఫోటోలు ఎంచుకోవచ్చు.</small>
+<div id="preview"></div>
 
 <label for="reference">రిఫరెన్స్ వీడియో (ఐచ్ఛికం)</label>
 <input type="file" id="reference" accept="video/*">
@@ -64,7 +67,7 @@ footer{text-align:center;padding:25px;color:#68756b}
 <div class="card">
 <h2>📽️ ప్రాజెక్ట్ స్థితి</h2>
 <div class="status" id="status">
-ప్రస్తుతం వెబ్ యాప్ ఇంటర్‌ఫేస్ సిద్ధమవుతోంది.<br>
+వెబ్ యాప్ ఇంటర్‌ఫేస్ సిద్ధంగా ఉంది.<br>
 AI Story Engine ఇంకా కనెక్ట్ చేయలేదు.<br>
 వీడియో తయారీ ఫీచర్ తదుపరి దశల్లో కలుపుతాం.
 </div>
@@ -72,7 +75,7 @@ AI Story Engine ఇంకా కనెక్ట్ చేయలేదు.<br>
 
 <div class="card">
 <h2>⬇️ మీ వీడియో</h2>
-<p>AI వీడియో జనరేషన్ పూర్తిగా కనెక్ట్ అయిన తర్వాత MP4 డౌన్‌లోడ్ ఇక్కడ కనిపిస్తుంది.</p>
+<p>AI వీడియో జనరేషన్ కనెక్ట్ అయిన తర్వాత MP4 డౌన్‌లోడ్ ఇక్కడ కనిపిస్తుంది.</p>
 <button disabled>MP4 డౌన్‌లోడ్ — త్వరలో</button>
 </div>
 </main>
@@ -80,29 +83,39 @@ AI Story Engine ఇంకా కనెక్ట్ చేయలేదు.<br>
 <footer>MANISHI JEEVITHAM © 2026</footer>
 
 <script>
-const characterInput = document.getElementById("character");
-const preview = document.getElementById("preview");
-const statusBox = document.getElementById("status");
+const characterInput=document.getElementById("character");
+const preview=document.getElementById("preview");
+const statusBox=document.getElementById("status");
 
-characterInput.addEventListener("change", function(){
-  const file = this.files[0];
-  if(file){
-    preview.src = URL.createObjectURL(file);
-    preview.style.display = "block";
-  }
-});
+characterInput.addEventListener("change",function(){
+  const files=Array.from(this.files);
+  preview.innerHTML="";
 
-document.getElementById("generate").addEventListener("click", function(){
-  const story = document.getElementById("story").value.trim();
-
-  if(!story){
-    statusBox.textContent = "ముందుగా మీ కథను రాయండి.";
+  if(files.length>6){
+    alert("గరిష్టంగా 6 ఫోటోలు మాత్రమే ఎంచుకోండి.");
+    this.value="";
     return;
   }
 
-  statusBox.textContent =
-    "మీ కథ నమోదు అయింది. ఇది ప్రస్తుతం UI పరీక్ష మాత్రమే. AI Engine ఇంకా కనెక్ట్ చేయలేదు.";
+  files.forEach(file=>{
+    if(!file.type.startsWith("image/"))return;
+    const img=document.createElement("img");
+    img.src=URL.createObjectURL(file);
+    preview.appendChild(img);
+  });
+});
+
+document.getElementById("generate").addEventListener("click",function(){
+  const story=document.getElementById("story").value.trim();
+
+  if(!story){
+    statusBox.textContent="ముందుగా మీ కథను రాయండి.";
+    return;
+  }
+
+  statusBox.textContent="మీ కథ నమోదు అయింది. AI Engine ఇంకా కనెక్ట్ చేయలేదు. వీడియో తయారీ తదుపరి దశలో కలుపుతాం.";
 });
 </script>
+
 </body>
 </html>
